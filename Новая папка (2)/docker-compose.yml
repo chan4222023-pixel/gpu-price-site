@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./data:/srv/data"]
+    restart: always
+  collector:   # раз в 6 часов обновляет цены
+    build: .
+    command: sh -c "while true; do python -m app.cli collect; sleep 21600; done"
+    volumes: ["./data:/srv/data"]
+    restart: always

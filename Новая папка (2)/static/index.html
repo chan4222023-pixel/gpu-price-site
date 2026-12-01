@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Цены на видеокарты в России</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--text:#14181f;--muted:#5b6574;--line:#e3e6eb;--accent:#2f6df6;--good:#12803c;--goodbg:#e4f5ea;--bad:#c42b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--text:#e8ebf0;--muted:#97a1b0;--line:#2a303c;--accent:#6d9bff;--good:#5fd68a;--goodbg:#14301f;--bad:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--text:#e8ebf0;--muted:#97a1b0;--line:#2a303c;--accent:#6d9bff;--good:#5fd68a;--goodbg:#14301f;--bad:#ff7b7b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 16px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.side{padding:12px}
+input,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+.flt{display:flex;gap:8px;margin-bottom:10px}
+#list{max-height:560px;overflow-y:auto}
+.it{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.it:hover{background:var(--bg)}.it.on{border-color:var(--accent);background:var(--bg)}
+.it small{display:block;color:var(--muted)}
+.r{text-align:right;white-space:nowrap}
+.up{color:var(--bad)}.dn{color:var(--good)}
+.head{padding:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.head h2{margin:0;font-size:1.3rem}
+.best{margin:0 16px 14px;background:var(--goodbg);border:1px solid var(--good);border-radius:12px;padding:12px 14px}
+.best b{color:var(--good);font-size:1.3rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:440px}
+th,td{padding:11px 16px;text-align:left;border-top:1px solid var(--line)}
+th{font-size:.8rem;color:var(--muted)}
+.price{font-weight:700;white-space:nowrap}
+.tag{font-size:.75rem;border-radius:99px;padding:2px 8px;background:var(--goodbg);color:var(--good)}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+.trend{padding:16px;border-top:1px solid var(--line)}
+.trend h3{margin:0 0 8px;font-size:1rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:.9rem}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.th{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}.th h3{margin:0}
+.per button{font:inherit;font-size:.85rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}.per button.on{border-color:var(--accent);color:var(--accent)}
+.chartbox{position:relative}.tip{position:absolute;top:8px;display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.tip i,.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.note{color:var(--muted);font-size:.85rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Цены на видеокарты в России</h1>
+<p class="sub">Каталог, сравнение магазинов и история цен.</p>
+<div class="layout">
+<aside class="card side">
+<div class="flt"><input id="q" placeholder="Поиск: 3060, 4070…"><select id="br" style="width:110px"><option value="">Все</option><option>NVIDIA</option><option>AMD</option><option>Intel</option></select></div>
+<div id="list"></div>
+</aside>
+<section class="card" id="det"></section>
+</div>
+<p class="note" id="note"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
